@@ -1,7 +1,7 @@
 # Maintainer: Rodrigo Tavares <dev@rodrigotavar.es>
 
 pkgname=open-dungeon-master-client-bin
-pkgver=0.31.2
+pkgver=0.32.0
 pkgrel=1
 pkgdesc="Desktop client for Open Dungeon Master, the self-hostable TTRPG platform"
 arch=('x86_64')
@@ -22,7 +22,7 @@ optdepends=('libappindicator-gtk3: system tray icon support')
 provides=('open-dungeon-master-client')
 options=('!strip')
 source=("open-dungeon-master-client-${pkgver}-x64.tar.gz::https://github.com/Lebbitheplow/open-dungeon-master-client/releases/download/v${pkgver}/open-dungeon-master-client-${pkgver}-x64.tar.gz")
-sha256sums=('21ae5255065c444db6506d7adbe142b7f5e663d8e05f7a4c7337a55c7b25201e')
+sha256sums=('febe7f484e488a8dee517159c5a99c65e6afe99041d5d326c14c45b6e58c9736')
 
 package() {
 	cd "$srcdir/open-game-master-client-${pkgver}-x64"
