@@ -106,8 +106,6 @@ package() {
 	install -d "$pkgdir/usr/lib/karere"
 	install -m755 -t "$pkgdir/usr/lib/karere" \
 		"$cef_release"/libcef.so \
-		"$cef_release"/libEGL.so \
-		"$cef_release"/libGLESv2.so \
 		"$cef_release"/libvk_swiftshader.so \
 		"$cef_release"/libvulkan.so.1 \
 		"$cef_release"/chrome-sandbox
