@@ -2,7 +2,7 @@
 # Contributor: bannert <aur@bannert.dev>
 
 pkgname=karere
-pkgver=4.7.0
+pkgver=4.7.1
 pkgrel=1
 pkgdesc="A fast, native WhatsApp client for Linux with GTK4/LibAdwaita"
 arch=('x86_64')
@@ -59,7 +59,7 @@ source=(
 	"${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 	"${_cefdir}.zip::${url}/releases/download/cef-${_cefver}-proprietary-codecs/${_cefdir}.zip"
 )
-sha256sums=('d756d26af2c140ca7b3b503e7494ff44d60ae3deba4fd4e209d8b4f644de7c2a' '7b4634eed06ff6a808eea3d2590b5ef0b914364077b44dbcfc6558a5de76fbbc')
+sha256sums=('207345f321492beefa093728452cbb3b1f5bb39cca8ec424c36c2092762bd827' '7b4634eed06ff6a808eea3d2590b5ef0b914364077b44dbcfc6558a5de76fbbc')
 
 build() {
 	cd "$srcdir/$pkgname-$pkgver"
