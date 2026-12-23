@@ -1,7 +1,7 @@
 # Maintainer: Rodrigo Tavares
 _pkgname=dashlane-cli
 pkgname=${_pkgname}-bin
-pkgver=6.2649.1
+pkgver=6.2652.0
 pkgrel=1
 pkgdesc="Dashlane CLI"
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('Apache-2.0')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}-git")
 
-sha256sums_x86_64=('3cf15d53555dff4afd4cd8075d65c7bfbef6bad11d98d037a3192011d6566cb0')
+sha256sums_x86_64=('e75dca1ecb421ea6e90353423ef027d35610e6d14f25eeafddf65dad2547c36e')
 source_x86_64=("dcli::https://github.com/Dashlane/${_pkgname}/releases/download/v${pkgver}/dcli-linux-x64")
 noextract=('dcli')
 
