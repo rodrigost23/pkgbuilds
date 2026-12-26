@@ -3,6 +3,7 @@ import * as fs from 'fs'
 import * as os from 'os'
 import * as path from 'path'
 import {
+  findLatestGitCommit,
   findLatestGitTag,
   listGitTags,
   selectLatestTag
@@ -101,5 +102,30 @@ describe('with a git repository', () => {
     await expect(findLatestGitTag(url, '^nothing$')).rejects.toThrow(
       'No tags matching'
     )
+  })
+})
+
+describe('findLatestGitCommit', () => {
+  it('should return the branch head with a dated version', async () => {
+    const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'branch-'))
+    const git = (...args: string[]): string =>
+      execFileSync('git', ['-C', repo, ...args], {
+        env: { ...process.env, GIT_COMMITTER_DATE: '2026-01-02T03:04:05Z' }
+      })
+        .toString()
+        .trim()
+    git('init', '--quiet', '--initial-branch=topic')
+    git('config', 'user.email', 'test@example.com')
+    git('config', 'user.name', 'test')
+    git('commit', '--quiet', '--allow-empty', '-m', 'one')
+    const head = git('rev-parse', 'HEAD')
+
+    await expect(
+      findLatestGitCommit(`file://${repo}`, 'topic')
+    ).resolves.toEqual({
+      tag: head,
+      version: `r202601020304.g${head.slice(0, 7)}`
+    })
+    fs.rmSync(repo, { recursive: true, force: true })
   })
 })

@@ -92,7 +92,11 @@
                   "type": "string",
                   "description": "Regex whose first capture group is the version within a tag, e.g. ^(\\d+\\.\\d+\\.\\d+)-alt\\d+$"
                 },
-                "vars": { "$ref": "#/definitions/vars" }
+                "vars": { "$ref": "#/definitions/vars" },
+                "branch": {
+                  "type": "string",
+                  "description": "Follow the head of this branch instead of tags. {tag} is the commit hash, and upstream_file vars are not supported"
+                }
               }
             }
           ]

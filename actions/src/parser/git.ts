@@ -1,3 +1,6 @@
+import { mkdtemp, rm } from 'fs/promises'
+import { tmpdir } from 'os'
+import { join } from 'path'
 import { simpleGit, type SimpleGit } from 'simple-git'
 import { compareVersions } from '../version'
 import { tagToVersion } from './github'
@@ -121,5 +124,43 @@ export async function findLatestGitTag(
     throw new Error(
       `Failed to find the latest tag of ${url}: ${error instanceof Error ? error.message : error}`
     )
+  }
+}
+
+/**
+ * Finds the head of a branch, for upstreams that publish no tags. The version
+ * starts with the commit date, so pacman sees newer commits as upgrades.
+ *
+ * @param url - The repository URL
+ * @param branch - The branch to follow
+ * @returns The full commit hash as `tag`, and the PKGBUILD version
+ */
+export async function findLatestGitCommit(
+  url: string,
+  branch: string
+): Promise<LatestTag> {
+  const dir = await mkdtemp(join(tmpdir(), 'pkgupdate-'))
+  try {
+    await newGit().clone(url, dir, [
+      '--depth=1',
+      '--filter=blob:none',
+      '--no-checkout',
+      '--quiet',
+      '--branch',
+      branch
+    ])
+    const output = await newGit(dir).raw(['log', '-1', '--format=%H %ct'])
+    const [commit, seconds] = output.trim().split(' ')
+    const stamp = new Date(Number(seconds) * 1000)
+      .toISOString()
+      .replace(/\D/g, '')
+      .slice(0, 12)
+    return { tag: commit, version: `r${stamp}.g${commit.slice(0, 7)}` }
+  } catch (error) {
+    throw new Error(
+      `Failed to find the head of ${branch} in ${url}: ${error instanceof Error ? error.message : error}`
+    )
+  } finally {
+    await rm(dir, { recursive: true, force: true })
   }
 }

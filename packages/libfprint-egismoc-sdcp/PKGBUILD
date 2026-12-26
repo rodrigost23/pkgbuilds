@@ -1,0 +1,51 @@
+# Maintainer: Rodrigo Tavares <dev@rodrigotavar.es>
+
+pkgname=libfprint-egismoc-sdcp
+_commit=f0234b3d81c6f90e1808f2854c2e6a3e63836a3b
+pkgver=r202611020452.gf0234b3
+pkgrel=1
+pkgdesc="libfprint with SDCP support for EgisTec egismoc sensors, used by fprintd only"
+arch=('x86_64')
+url="https://github.com/abdallah-alkanani/libfprint-egismoc-sdcp"
+license=('LGPL-2.1-or-later')
+depends=(
+	'fprintd'
+	'glib2'
+	'glibc'
+	'libgusb'
+	'openssl'
+)
+makedepends=(
+	'glib2-devel'
+	'meson'
+	'python'
+)
+source=("${pkgname}-${_commit}.tar.gz::${url}/archive/${_commit}.tar.gz")
+sha256sums=('5c0d2caadf0c9b6a7b0347ff8a1f7e6e1b59c28c6146e746faeb03400773c4b9')
+
+build() {
+	arch-meson "${pkgname}-${_commit}" build \
+		-Ddrivers=egismoc \
+		-Dtod=false \
+		-Ddoc=false \
+		-Dgtk-examples=false \
+		-Dintrospection=false \
+		-Dinstalled-tests=false \
+		-Dudev_rules=disabled \
+		-Dudev_hwdb=disabled
+
+	meson compile -C build
+}
+
+package() {
+	# Private directory, so the distribution libfprint stays installed
+	install -Dm755 build/libfprint/libfprint-2.so.2.0.0 \
+		"${pkgdir}/usr/lib/${pkgname}/libfprint-2.so.2"
+
+	# Make fprintd load this library instead of the distribution one
+	install -Dm644 /dev/stdin \
+		"${pkgdir}/usr/lib/systemd/system/fprintd.service.d/egismoc-sdcp.conf" <<CONF
+[Service]
+Environment=LD_LIBRARY_PATH=/usr/lib/${pkgname}
+CONF
+}

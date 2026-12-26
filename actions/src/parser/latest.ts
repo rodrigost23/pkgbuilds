@@ -1,5 +1,5 @@
 import { IPackageConfig } from '../model/pkgconfig'
-import { findLatestGitTag, LatestTag } from './git'
+import { findLatestGitCommit, findLatestGitTag, LatestTag } from './git'
 import { findLatestGitHubTag, tagToVersion } from './github'
 
 /**
@@ -18,6 +18,9 @@ export function gitUrl(pkg: IPackageConfig): string {
  */
 export async function findLatest(pkg: IPackageConfig): Promise<LatestTag> {
   if (pkg.type === 'git') {
+    if (pkg.branch) {
+      return findLatestGitCommit(pkg.url, pkg.branch)
+    }
     return findLatestGitTag(pkg.url, pkg.tag_regex, pkg.version_regex)
   }
 

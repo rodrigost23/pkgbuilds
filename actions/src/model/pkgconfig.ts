@@ -44,6 +44,8 @@ export interface GitPkg extends BasePkg {
   url: string
   /** Regex whose first capture group is the version within a tag */
   version_regex?: string
+  /** Track the head of this branch instead of tags; `{tag}` is the commit */
+  branch?: string
 }
 
 export type IPackageConfig = GitHubPkg | GitPkg
@@ -109,6 +111,15 @@ function isValidConfig(obj: unknown): obj is IPackageConfig {
     case 'github':
       return typeof obj.repo === 'string'
     case 'git':
+      if (obj.branch !== undefined) {
+        // Upstream files are read at a tag, which a branch does not have
+        const readsFiles = Object.values(obj.vars ?? {}).some(
+          v => v.type === 'upstream_file'
+        )
+        if (typeof obj.branch !== 'string' || readsFiles) {
+          return false
+        }
+      }
       return typeof obj.url === 'string' && isOptionalRegex(obj.version_regex)
     default:
       return false
@@ -134,6 +145,7 @@ function read(input: string): IPackageConfig {
       type: 'git',
       url: config.url,
       version_regex: config.version_regex,
+      branch: config.branch,
       ...common
     }
   }

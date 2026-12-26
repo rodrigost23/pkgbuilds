@@ -60,6 +60,17 @@
           "value": "{tag}"
         }
       }
+    },
+    "libfprint-egismoc-sdcp": {
+      "type": "git",
+      "url": "https://github.com/abdallah-alkanani/libfprint-egismoc-sdcp.git",
+      "branch": "egismoc-sdcp",
+      "vars": {
+        "_commit": {
+          "type": "template",
+          "value": "{tag}"
+        }
+      }
     }
   }
 }
