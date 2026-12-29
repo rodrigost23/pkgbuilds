@@ -1,7 +1,7 @@
 # Maintainer: Rodrigo Tavares
 _pkgname=tuneperfect
 pkgname=${_pkgname}-bin
-pkgver=0.7.1
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Tune Perfect game"
 arch=('x86_64')
@@ -27,7 +27,7 @@ source_x86_64=(
   "https://github.com/ZerNico/${_pkgname}/releases/download/v${pkgver}/Tune.Perfect_${pkgver}_amd64.deb"
   "https://raw.githubusercontent.com/ZerNico/${_pkgname}/master/LICENSE"
 )
-sha256sums_x86_64=('1233a36c977a097be84e209f75c4f27ce692ba67694d2ed07145e04aa69a7679' 'SKIP')
+sha256sums_x86_64=('4d77867f41a274bc1e9c6585eae6ff1b3ceba1f34d13438192306f8c79a6af05' 'SKIP')
 
 options=(!strip)
 
